@@ -162,7 +162,45 @@ function setTheme(theme) {
   document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#201c18" : "#f8da62";
 }
 
+// Bouton « Installer l'appli » : utilise l'invite native du navigateur quand
+// elle existe, sinon explique la manip selon le téléphone.
+function setupInstall() {
+  const box = $("install");
+  const btn = $("install-btn");
+  const help = $("install-help");
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  if (standalone) return;
+
+  let deferred = null;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferred = e;
+    box.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => { box.hidden = true; });
+
+  if (mobile) box.hidden = false;
+
+  btn.addEventListener("click", async () => {
+    if (deferred) {
+      deferred.prompt();
+      await deferred.userChoice.catch(() => {});
+      deferred = null;
+      return;
+    }
+    const ios = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+    help.innerHTML = ios
+      ? "Touche <b>Partager</b> (carré avec une flèche), puis <b>Sur l’écran d’accueil</b>."
+      : "Ouvre le menu <b>⋮</b> ou <b>⋯</b> du navigateur, puis <b>Ajouter à l’écran d’accueil</b> " +
+        "ou <b>Installer l’application</b>. Si l’option n’existe pas dans Brave, ouvre ce site " +
+        "dans <b>Chrome</b> : l’installation y est toujours proposée.";
+    help.hidden = !help.hidden;
+  });
+}
+
 function init() {
+  setupInstall();
   // Les données sont chargées par data/episodes.js (balise <script>), ce qui
   // fonctionne aussi quand on ouvre index.html directement depuis le disque.
   episodes = window.EPISODES ?? [];

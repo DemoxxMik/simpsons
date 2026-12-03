@@ -290,6 +290,28 @@ html, body {
 .history button:hover { text-decoration: underline; text-underline-offset: 3px; }
 .history span { color: var(--muted); flex-shrink: 0; }
 
+/* Installation de l'appli (affiché seulement sur mobile, hors appli installée) */
+.install {
+  border-top: 0.5px solid var(--line);
+  padding-top: 8px;
+  font-size: 12px;
+}
+.install[hidden] { display: none; }
+.install-btn {
+  all: unset;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+.install-btn:hover { text-decoration: underline; text-underline-offset: 3px; }
+.install-help {
+  margin: 8px 0 0;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.install-help b { font-weight: 500; color: var(--ink); }
+
 .theme-toggle {
   position: absolute;
   right: var(--gap);
