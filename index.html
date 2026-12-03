@@ -6,6 +6,12 @@
   <title>Simpsons au hasard</title>
   <meta name="description" content="Un épisode des Simpson tiré au sort, pour ce soir.">
   <meta name="theme-color" content="#f8da62">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Simpsons">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Libre+Franklin:wght@400;500&display=swap" rel="stylesheet">
@@ -103,5 +109,11 @@
   </main>
 
   <script src="data/episodes.js"></script>
-  <script src="js/app.js"></script></body>
+  <script src="js/app.js"></script>
+  <script>
+    // Service worker : ouverture instantanée et liste d'épisodes hors connexion.
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      addEventListener("load", function () { navigator.serviceWorker.register("sw.js"); });
+    }
+  </script></body>
 </html>

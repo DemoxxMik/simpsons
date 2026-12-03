@@ -323,8 +323,10 @@ html, body {
   .frame {
     position: relative;
     inset: auto;
-    margin: var(--gap);
-    min-height: calc(100dvh - 2 * var(--gap));
+    /* env(safe-area-*) : évite l'encoche et la barre d'état en mode appli */
+    margin: calc(var(--gap) + env(safe-area-inset-top)) calc(var(--gap) + env(safe-area-inset-right))
+      calc(var(--gap) + env(safe-area-inset-bottom)) calc(var(--gap) + env(safe-area-inset-left));
+    min-height: calc(100dvh - 2 * var(--gap) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
     display: flex;
     flex-direction: column;
   }
