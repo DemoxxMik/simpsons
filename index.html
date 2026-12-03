@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Simpsons au hasard</title>
+  <meta name="description" content="Un épisode des Simpson tiré au sort, pour ce soir.">
+  <meta name="theme-color" content="#f8da62">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Libre+Franklin:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    // Applique le thème avant l'affichage pour éviter un flash.
+    (function () {
+      var t = localStorage.getItem("theme");
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      document.documentElement.dataset.theme = t;
+    })();
+  </script>
+</head>
+<body>
+  <main class="frame">
+    <div class="still" id="still" aria-hidden="true"></div>
+    <div class="tint" aria-hidden="true"></div>
+    <div class="haze" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <div class="scanlines" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+
+    <!-- Aberration chromatique : décale le rouge et le bleu, façon VHS -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <filter id="rgb-split" color-interpolation-filters="sRGB">
+        <feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0" result="r"/>
+        <feOffset in="r" dx="-2" dy="0" result="r2"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0" result="g"/>
+        <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0" result="b"/>
+        <feOffset in="b" dx="2" dy="0" result="b2"/>
+        <feBlend in="r2" in2="g" mode="screen" result="rg"/>
+        <feBlend in="rg" in2="b2" mode="screen"/>
+      </filter>
+    </svg>
+
+    <section class="panel" aria-live="polite">
+      <h1 class="title" id="title">Simpsons au hasard</h1>
+      <p class="meta" id="meta"></p>
+      <p class="synopsis" id="synopsis"></p>
+
+      <div class="spacer"></div>
+
+      <div class="filters">
+        <label class="field">
+          <span class="sr-only">Saisons</span>
+          <select id="seasons">
+            <option value="all">Toutes saisons</option>
+            <option value="gold">Âge d’or 3–17</option>
+            <option value="mid">Saisons 18–25</option>
+            <option value="late">Saisons 26 et plus</option>
+            <option value="custom">Fourchette</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="sr-only">Note IMDb minimum</span>
+          <select id="rating">
+            <option value="0">Toutes notes</option>
+            <option value="7">IMDb 7+</option>
+            <option value="7.5">IMDb 7,5+</option>
+            <option value="8">IMDb 8+</option>
+            <option value="8.5">IMDb 8,5+</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="range">
+        <div class="range-head">
+          <span>Saisons</span>
+          <span id="range-label"></span>
+        </div>
+        <div class="range-track">
+          <div class="range-fill" id="range-fill"></div>
+          <input type="range" id="season-min" min="1" max="38" step="1" value="1" aria-label="Première saison">
+          <input type="range" id="season-max" min="1" max="38" step="1" value="38" aria-label="Dernière saison">
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-main" id="watch" href="#" target="_blank" rel="noopener">
+          Disney+ <span aria-hidden="true">↗</span>
+        </a>
+        <button class="btn" id="roll" type="button">
+          Au hasard <span aria-hidden="true">↻</span>
+        </button>
+      </div>
+
+      <ol class="history" id="history" aria-label="Récents"></ol>
+    </section>
+
+    <button class="theme-toggle" id="theme" type="button" aria-label="Changer de thème">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg>
+    </button>
+
+    <p class="credit">Données : TVmaze, JustWatch, Wikidata, IMDb</p>
+  </main>
+
+  <script src="data/episodes.js"></script>
+  <script src="js/app.js"></script></body>
+</html>
